@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>JS Fundamentals - ES Modules</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        max-width: 900px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+        background: #f8fafc;
+      }
+      pre {
+        background: #0f172a;
+        color: #e2e8f0;
+        padding: 1rem;
+        border-radius: 8px;
+        overflow-x: auto;
+        font-size: 0.9rem;
+      }
+      h2 {
+        margin-top: 1.5rem;
+        font-size: 1.1rem;
+        color: #1e293b;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Accounts Data Utilities (ES Modules)</h1>
+    <p>Inspect the results below or open DevTools Console.</p>
+    <div id="output"></div>
+
+    <script type="module">
+      import {
+        sampleAccounts,
+        groupByIndustry,
+        getTop5ByRevenue,
+        findByCompany,
+        totalRevenueByCountry,
+        getAccountsByTier,
+        getAccountSummaries,
+        hasHighValueAccount,
+        mergeAccountUpdates,
+        filterAccounts,
+        portfolioReporter,
+      } from "./utils.js";
+
+      const results = {
+        "1. Group By Industry": groupByIndustry(sampleAccounts),
+        "2. Top 5 By Revenue": getTop5ByRevenue(sampleAccounts).map(
+          (a) => `${a.company}: $${a.revenue}`,
+        ),
+        "3. Find 'finedge'": findByCompany(sampleAccounts, "finedge"),
+        "4. Total Revenue By Country": totalRevenueByCountry(sampleAccounts),
+        "5. Enterprise Accounts": getAccountsByTier(
+          sampleAccounts,
+          "Enterprise",
+        ).map((a) => a.company),
+        "6. Account Summaries": getAccountSummaries(sampleAccounts),
+        "7. Has Account >= $1M": hasHighValueAccount(sampleAccounts, 1000000),
+        "8. Merge Updates (Spread/Rest)": mergeAccountUpdates(
+          sampleAccounts[0],
+          { tier: "Strategic" },
+          { revenue: 1100000 },
+        ),
+        "9. Filter (India, min $500k)": filterAccounts(sampleAccounts, {
+          country: "India",
+          minRevenue: 500000,
+        }),
+        "10. Portfolio Total (`this`)":
+          portfolioReporter.formatTotal(sampleAccounts),
+      };
+
+      const container = document.getElementById("output");
+      Object.entries(results).forEach(([label, data]) => {
+        const h2 = document.createElement("h2");
+        h2.textContent = label;
+        const pre = document.createElement("pre");
+        pre.textContent =
+          typeof data === "string" ? data : JSON.stringify(data, null, 2);
+        container.append(h2, pre);
+      });
+    </script>
+  </body>
+</html>

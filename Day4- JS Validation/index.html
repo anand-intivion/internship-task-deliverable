@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Accounts Form Validation (Plain JS)</title>
+
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+
+  <body>
+    <div class="card">
+      <h1>Create Account</h1>
+
+      <form id="account-form" novalidate>
+        <div class="field">
+          <label for="company">Company Name *</label>
+
+          <input
+            type="text"
+            id="company"
+            name="company"
+            placeholder="e.g. Aditya Birla Group"
+          />
+
+          <span class="error-msg" id="company-error"></span>
+        </div>
+
+        <div class="field">
+          <label for="website">Website URL *</label>
+
+          <input
+            type="text"
+            id="website"
+            name="website"
+            placeholder="https://example.com"
+          />
+
+          <span class="error-msg" id="website-error"></span>
+        </div>
+
+        <div class="field">
+          <label for="employees">Employee Count (1 - 100,000) *</label>
+
+          <input
+            type="text"
+            id="employees"
+            name="employees"
+            placeholder="e.g. 250"
+          />
+
+          <span class="error-msg" id="employees-error"></span>
+        </div>
+
+        <div class="field field-inline">
+          <label for="industry">Industry *</label>
+
+          <select id="industry" name="industry">
+            <option value="">-- Choose an Industry --</option>
+            <option value="Technology">Technology</option>
+            <option value="Finance">Finance</option>
+            <option value="Healthcare">Healthcare</option>
+            <option value="Retail">Retail</option>
+          </select>
+
+          <span class="error-msg" id="industry-error"></span>
+        </div>
+
+        <button type="submit">Create Account</button>
+
+        <div class="success-banner" id="success-banner">
+          Account validated and submitted successfully!
+        </div>
+      </form>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,177 @@
+* {
+    box-sizing: border-box;
+    font-family: system-ui, sans-serif;
+}
+
+body {
+    width: 100%;
+    max-width: 1000px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+h1 {
+    font-size: 1.6rem;
+    margin-bottom: 1.25rem;
+}
+
+
+.card {
+    background: #fff;
+    padding: 1rem;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    margin-bottom: 1.5rem;
+}
+
+form {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+}
+
+input,
+select,
+button {
+    width: 100%;
+    min-width: 0;
+    padding: 0.65rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 0.95rem;
+}
+
+button {
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+.btn-danger {
+    background: #dc2626;
+    padding: 0.4rem 0.65rem;
+    font-size: 0.85rem;
+    width: auto;
+    white-space: nowrap;
+}
+
+.btn-danger:hover {
+    background: #b91c1c;
+}
+
+
+.toolbar {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.toolbar > div {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: auto;
+    flex-wrap: wrap;
+}
+
+#industry-filter {
+    width: auto;
+    min-width: 180px;
+    margin-top: 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+th,
+td {
+    text-align: left;
+    padding: 0.75rem;
+    border-bottom: 1px solid #e2e8f0;
+    white-space: nowrap;
+}
+
+th.sortable {
+    cursor: pointer;
+    user-select: none;
+    background: #f8fafc;
+}
+
+th.sortable:hover {
+    background: #e2e8f0;
+}
+
+.empty {
+    text-align: center;
+    color: #64748b;
+    padding: 1.5rem;
+}
+
+
+
+
+.card:has(table) {
+    overflow-x: auto;
+}
+
+
+
+@media screen and (min-width: 600px) {
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    .card {
+        padding: 1.25rem;
+    }
+
+    form {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .toolbar {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .toolbar > div {
+        width: auto;
+    }
+
+    #industry-filter {
+        margin-top: 0;
+    }
+}
+
+
+@media screen and (min-width: 900px) {
+
+    form {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .card {
+        padding: 1.5rem;
+    }
+
+    th,
+    td {
+        padding: 0.85rem;
+    }
+}

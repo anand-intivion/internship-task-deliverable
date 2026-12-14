@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Accounts List (DOM & Events)</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <h1>Live Accounts Manager</h1>
+
+    <!-- Add Account Form -->
+    <section class="card">
+        <form id="add-account-form">
+            <input type="text" id="company" placeholder="Company *" required>
+
+            <select id="industry" required>
+                <option value="">Industry *</option>
+                <option value="Technology">Technology</option>
+                <option value="Finance">Finance</option>
+                <option value="Healthcare">Healthcare</option>
+                <option value="Retail">Retail</option>
+            </select>
+
+            <input type="text" id="country" placeholder="Country *" required>
+            <input type="text" id="owner" placeholder="Owner *" required>
+
+            <select id="tier">
+                <option value="Starter">Starter</option>
+                <option value="Growth">Growth</option>
+                <option value="Enterprise">Enterprise</option>
+            </select>
+
+            <button type="submit">+ Add Account</button>
+        </form>
+    </section>
+
+    <!-- Filter & Table -->
+    <section class="card">
+        <div class="toolbar">
+            <div>
+                <label for="industry-filter">
+                    <strong>Filter by Industry:</strong>
+                </label>
+
+                <select id="industry-filter">
+                    <option value="ALL">All Industries</option>
+                    <option value="Technology">Technology</option>
+                    <option value="Finance">Finance</option>
+                    <option value="Healthcare">Healthcare</option>
+                    <option value="Retail">Retail</option>
+                </select>
+            </div>
+
+            <span id="count-label"></span>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th class="sortable" data-sort="company">Company ↕</th>
+                    <th class="sortable" data-sort="industry">Industry ↕</th>
+                    <th class="sortable" data-sort="country">Country ↕</th>
+                    <th class="sortable" data-sort="owner">Owner ↕</th>
+                    <th class="sortable" data-sort="tier">Tier ↕</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="accounts-tbody"></tbody>
+        </table>
+    </section>
+
+</body>
+</html>

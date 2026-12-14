@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account (Plain CSS)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="navbar">
+    <strong>CRM Accounts</strong>
+    <nav>
+      <a href="list.html">Accounts List</a>
+      <a href="form.html" class="active">Create Account</a>
+      <a href="detail.html">Account Detail</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <h1>Create Account</h1>
+      <a href="list.html" class="btn btn-secondary">Back to List</a>
+    </div>
+
+    <section class="card">
+      <form action="list.html" class="form-grid">
+        <div class="form-group">
+          <label for="company">Company Name</label>
+          <input type="text" id="company" name="company" placeholder="e.g. Acme Corp" required>
+        </div>
+
+        <div class="form-group">
+          <label for="industry">Industry</label>
+          <select id="industry" name="industry" required>
+            <option value="">Select Industry</option>
+            <option value="Technology">Technology</option>
+            <option value="Finance">Finance</option>
+            <option value="Healthcare">Healthcare</option>
+            <option value="Retail">Retail</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="country">Country</label>
+          <input type="text" id="country" name="country" placeholder="e.g. India" required>
+        </div>
+
+        <div class="form-group">
+          <label for="owner">Account Owner</label>
+          <input type="text" id="owner" name="owner" placeholder="e.g. Priya Nair" required>
+        </div>
+
+        <div class="form-group">
+          <label for="tier">Tier</label>
+          <select id="tier" name="tier" required>
+            <option value="Starter">Starter</option>
+            <option value="Growth">Growth</option>
+            <option value="Enterprise">Enterprise</option>
+          </select>
+        </div>
+
+        <div class="form-group" style="justify-content: flex-end;">
+          <button type="submit" class="btn">Save Account</button>
+        </div>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

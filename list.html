@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Accounts List (Plain CSS)</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <strong>CRM Accounts</strong>
+      <nav>
+        <a href="list.html" class="active">Accounts List</a>
+        <a href="form.html">Create Account</a>
+        <a href="detail.html">Account Detail</a>
+      </nav>
+    </header>
+
+    <main class="container">
+      <div class="page-header">
+        <h1>Accounts</h1>
+        <a href="form.html" class="btn">+ New Account</a>
+      </div>
+
+      <section class="card table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Company</th>
+              <th>Industry</th>
+              <th>Country</th>
+              <th>Owner</th>
+              <th>Tier</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Reliance JIO </td>
+              <td>Telecommunications</td>
+              <td>India</td>
+              <td>Ambanis'</td>
+              <td><span class="badge">Enterprise</span></td>
+              <td><a href="detail-JIO.html">View</a></td>
+            </tr>
+            <tr>
+              <td>Adani Electricity</td>
+              <td>Power Distribution</td>
+              <td>India</td>
+              <td>Gautam Adani</td>
+              <td><span class="badge">Enterprise</span></td>
+              <td><a href="detail-Adani.html">View</a></td>
+            </tr>
+            <tr>
+              <td>FinEdge Capital</td>
+              <td>Finance</td>
+              <td>India</td>
+              <td>Rohan Mehta</td>
+              <td><span class="badge">Enterprise</span></td>
+              <td><a href="detail-FinEdge.html">View</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </body>
+</html>
